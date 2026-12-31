@@ -1590,8 +1590,10 @@ module Gist
     body = JSON.parse(response.body)
     if response.code == '200'
       body.each do |gist|
-        description = "#{gist['description'] || gist['files'].keys.join(" ")} #{gist['public'] ? '' : '(secret)'}"
-        puts "#{gist['html_url']} #{description.tr("\n", " ")}\n"
+        description = gist['description'].to_s
+        description = gist['files'].keys.join(" ") if description.strip.empty?
+        visibility = gist['public'] ? '' : '(secret)'
+        puts "#{gist['html_url']} #{description.tr("\n", " ")} #{visibility}\n"
         $stdout.flush
       end
 
