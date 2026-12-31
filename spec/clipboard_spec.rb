@@ -31,6 +31,14 @@ describe '...' do
     gist_but_dont_ask_for_copy
   end
 
+  it 'checks for xsel without its clipboard arguments' do
+    Gist.stub(:which).and_return(false)
+    Gist.stub(:which).with('xsel').and_return(true)
+
+    expect(Gist.clipboard_command(:copy)).to eq('xsel -i')
+    expect(Gist.clipboard_command(:paste)).to eq('xsel -o')
+  end
+
   it "should raise an error if no copying mechanisms are available" do
     ENV['PATH'] = ''
     lambda{
